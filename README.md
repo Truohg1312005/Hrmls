@@ -1,4 +1,4 @@
-# HRLMS – Hệ thống quản lý nhân sự và nghỉ phép (nhóm 16, CNTT2.K24)
+# Xây dựng hệ thống quản lý nhân sự và nghỉ phép cho VNPT Kiến An, Hải Phòng trên nền tảng Web
 
 Công nghệ: ReactJS (Vite) · ASP.NET Core 10 · SQL Server · Entity Framework Core.
 
