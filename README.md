@@ -19,7 +19,7 @@ Công nghệ: ReactJS (Vite) · ASP.NET Core 10 · SQL Server · Entity Framewor
    dotnet run
    ```
 3. Lần chạy đầu tiên hệ thống tự **tạo cơ sở dữ liệu `HRLMS`** và nạp dữ liệu mẫu.
-   Mở Swagger tại http://localhost:5080/swagger để thử API.
+   Mở Swagger tại http://localhost:5081/swagger để thử API.
 4. Muốn xóa sạch và tạo lại dữ liệu: đặt `Database:Recreate` = `true`, chạy một lần, rồi đặt lại `false`.
 
 ## Chạy frontend
@@ -29,7 +29,7 @@ cd frontend
 npm install
 npm run dev
 ```
-Mở http://localhost:5173. Nếu backend chạy ở địa chỉ khác, sao chép `.env.example` thành `.env` và sửa `VITE_API_URL`.
+Mở http://localhost:5174. Nếu backend chạy ở địa chỉ khác, sao chép `.env.example` thành `.env` và sửa `VITE_API_URL`.
 
 ## Tài khoản mẫu (mật khẩu chung `Test@1234`)
 
