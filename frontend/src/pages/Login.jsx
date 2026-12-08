@@ -27,14 +27,21 @@ export default function Login() {
   };
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f5f7fa" }}>
+<div style={{
+  minHeight: '100vh', display: 'flex',
+  alignItems: 'center', justifyContent: 'center',
+  background: 'linear-gradient(135deg, #0067b8 0%, #00a3e0 100%)',
+}}>
       <Card style={{ width: 400 }}>
-        <Typography.Title level={4} style={{ textAlign: "center", marginBottom: 4 }}>
-          Hệ thống quản lý nhân sự và nghỉ phép
-        </Typography.Title>
-        <Typography.Paragraph type="secondary" style={{ textAlign: "center" }}>
-          Đăng nhập bằng tài khoản do quản trị cấp
-        </Typography.Paragraph>
+<div style={{ textAlign: 'center' }}>
+  <img src="/logo.png" alt="logo" style={{ width: 72, marginBottom: 12 }} />
+  <Typography.Title level={3} style={{ marginBottom: 4 }}>
+    Hệ thống quản lý nhân sự và nghỉ phép
+  </Typography.Title>
+  <Typography.Paragraph type="secondary">
+    VNPT Kiến An, Hải Phòng
+  </Typography.Paragraph>
+</div>
 
         {params.get("expired") && !error && (
           <Alert type="warning" showIcon style={{ marginBottom: 16 }}

@@ -7,6 +7,11 @@ import "antd/dist/reset.css";
 import App from "./App.jsx";
 import { AuthProvider } from "./auth.jsx";
 
+
+// trong phần render:
+<ConfigProvider theme={{ token: { colorPrimary: '#0067b8', borderRadius: 8 } }}>
+  <App />
+</ConfigProvider>
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ConfigProvider locale={viVN}>

@@ -17,7 +17,7 @@ export function clearAuth() {
 }
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5080",
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5081",
 });
 
 // Gắn token vào mọi yêu cầu

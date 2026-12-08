@@ -27,7 +27,10 @@ export default function MainLayout() {
     <Layout style={{ minHeight: "100vh" }}>
       {!locked && (
         <Sider width={250} theme="light" breakpoint="lg" collapsedWidth={0}>
-          <div style={{ padding: 16, fontWeight: 700, fontSize: 18, color: "#1677ff" }}>HRLMS</div>
+          <div style={{ color: '#fff', padding: 16, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+  <img src="/logo.png" alt="logo" style={{ height: 32 }} />
+  VNPT Kiến An
+</div>
           <Menu
             mode="inline"
             selectedKeys={[location.pathname]}

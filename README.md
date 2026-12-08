@@ -41,4 +41,4 @@ Mở http://localhost:5174. Nếu backend chạy ở địa chỉ khác, sao ch�
 | `ql.dung` | Quản lý | Phụ trách phòng Kinh doanh |
 | `nv.em`, `nv.phuong`, `nv.giang`, `nv.ha` | Nhân viên | `nv.phuong` còn 3 ngày phép, `nv.giang` hết phép, `nv.ha` không có quản lý trực tiếp |
 
-Dữ liệu mẫu trùng với sheet "Dữ liệu test" của file 10 Testcase.
+
