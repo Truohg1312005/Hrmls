@@ -6,7 +6,7 @@ Công nghệ: ReactJS (Vite) · ASP.NET Core 10 · SQL Server · Entity Framewor
 
 | Thư mục | Nội dung |
 |---|---|
-| `backend/Hrlms.Api` | Web API ASP.NET Core (14 bảng theo file 09, đăng nhập JWT) |
+| `backend/Hrlms.Api` | Web API ASP.NET Core|
 | `frontend` | Giao diện React + Ant Design |
 
 
