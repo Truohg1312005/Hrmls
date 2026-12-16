@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Text;
 using Hrlms.Api.Data;
 using Hrlms.Api.Services;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -61,6 +62,17 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 app.UseCors("web");
+
+// Lỗi không lường trước: trả JSON { message } (đã có CORS) để giao diện hiện được nguyên nhân thật
+app.UseExceptionHandler(handler => handler.Run(async ctx =>
+{
+    var ex = ctx.Features.Get<IExceptionHandlerFeature>()?.Error;
+    ctx.Response.StatusCode = StatusCodes.Status500InternalServerError;
+    var detail = ex?.InnerException?.Message ?? ex?.Message;
+    var msg = app.Environment.IsDevelopment() && detail != null
+        ? "Lỗi máy chủ: " + detail : "Lỗi máy chủ, vui lòng thử lại sau";
+    await ctx.Response.WriteAsJsonAsync(new { message = msg });
+}));
 app.UseAuthentication();
 app.UseAuthorization();
 

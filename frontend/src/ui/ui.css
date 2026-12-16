@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap');
+
+:root { --hr-bg: #f4f6fa; --hr-line: #e6eaf1; }
+
+body {
+  background: var(--hr-bg);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.ant-layout-sider { border-right: 1px solid var(--hr-line); }
+.ant-layout-header { box-shadow: 0 1px 0 var(--hr-line); }
+.ant-card { border-radius: 12px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
+.ant-card .ant-card-head { font-weight: 600; border-bottom-color: var(--hr-line); }
+.ant-table-wrapper .ant-table-thead > tr > th { font-weight: 600; }
+.ant-btn-primary { box-shadow: none; }
+.ant-tag { border-radius: 999px; padding-inline: 10px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #9cc4ec; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

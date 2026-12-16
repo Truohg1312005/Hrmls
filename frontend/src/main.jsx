@@ -4,17 +4,14 @@ import { BrowserRouter } from "react-router-dom";
 import { ConfigProvider } from "antd";
 import viVN from "antd/locale/vi_VN";
 import "antd/dist/reset.css";
+import "./ui/ui.css";
+import { theme } from "./ui/theme.js";
 import App from "./App.jsx";
 import { AuthProvider } from "./auth.jsx";
 
-
-// trong phần render:
-<ConfigProvider theme={{ token: { colorPrimary: '#0067b8', borderRadius: 8 } }}>
-  <App />
-</ConfigProvider>
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <ConfigProvider locale={viVN}>
+    <ConfigProvider locale={viVN} theme={theme}>
       <BrowserRouter>
         <AuthProvider>
           <App />

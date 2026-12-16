@@ -22,6 +22,8 @@ import RequestDetail from "./pages/RequestDetail.jsx";
 import Attendance from "./pages/Attendance.jsx";
 import UnitCalendar from "./pages/UnitCalendar.jsx";
 import Reports from "./pages/Reports.jsx";
+import MyAttendance from "./pages/MyAttendance.jsx";
+import AttendanceSummary from "./pages/AttendanceSummary.jsx";
 
 // Màn hình đã làm xong; đường dẫn nào chưa có ở đây sẽ hiện trang "đang xây dựng"
 const PAGES = {
@@ -39,6 +41,8 @@ const PAGES = {
   "/cham-cong": Attendance,
   "/lich-nghi": UnitCalendar,
   "/bao-cao": Reports,
+  "/cham-cong-cua-toi": MyAttendance,
+  "/tong-hop-cong": AttendanceSummary,
 };
 
 // Chưa đăng nhập thì về /login; đang dùng mật khẩu tạm thì buộc sang màn hình đổi mật khẩu
