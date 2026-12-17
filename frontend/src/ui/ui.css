@@ -44,7 +44,6 @@ body { margin: 0; background: var(--hr-bg); font-family: 'Be Vietnam Pro', 'Sego
 .ant-btn-primary { box-shadow: none; }
 .ant-tag { border-radius: 999px; padding-inline: 10px; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #9cc4ec; outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* Tiêu đề trên cùng: Nhóm / Trang */
 .hr-crumb { display: flex; align-items: baseline; gap: 10px; min-width: 0; }

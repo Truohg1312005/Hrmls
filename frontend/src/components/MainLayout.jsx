@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Avatar, Badge, Button, Dropdown, Layout, Menu } from "antd";
+import { Avatar, Badge, Button, Dropdown, Layout, Menu, Tooltip } from "antd";
 import { BellOutlined, LockOutlined, LogoutOutlined, MenuFoldOutlined, MenuUnfoldOutlined, UserOutlined } from "@ant-design/icons";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
@@ -50,14 +50,18 @@ export default function MainLayout() {
   const selected = path.startsWith("/don/") ? "/don-cua-toi" : path;
 
   const initial = (user.fullName ?? "U").trim().split(/\s+/).slice(-1)[0]?.[0] ?? "U";
+  const doLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
   const userMenu = [
     ...(locked ? [] : [{ key: "/ho-so-ca-nhan", icon: <UserOutlined />, label: "Hồ sơ cá nhân" }]),
     { key: "/doi-mat-khau", icon: <LockOutlined />, label: "Đổi mật khẩu" },
     { type: "divider" },
-    { key: "logout", icon: <LogoutOutlined />, label: "Đăng xuất", danger: true },
+    { key: "logout", icon: <LogoutOutlined />, label: "Đăng xuất", danger: true, onClick: doLogout },
   ];
   const onUserMenu = ({ key }) => {
-    if (key === "logout") { logout(); navigate("/login"); } else navigate(key);
+    if (key !== "logout") navigate(key);
   };
 
   return (
@@ -100,6 +104,9 @@ export default function MainLayout() {
                 </div>
               </div>
             </Dropdown>
+            <Tooltip title="Đăng xuất">
+              <Button type="text" shape="circle" aria-label="Đăng xuất" icon={<LogoutOutlined style={{ fontSize: 18 }} />} onClick={doLogout} />
+            </Tooltip>
           </div>
         </Header>
         <Content className="hr-content">
