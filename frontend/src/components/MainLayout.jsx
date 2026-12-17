@@ -46,6 +46,7 @@ export default function MainLayout() {
   const path = location.pathname;
   const current = MENU.find((m) => m.path === path);
   const title = current?.label ?? (path.startsWith("/don/") ? "Chi tiết đơn nghỉ" : "");
+  const group = GROUPS.find((g) => g.paths.includes(path) || (path.startsWith("/don/") && g.title === "Cá nhân"))?.title;
   const selected = path.startsWith("/don/") ? "/don-cua-toi" : path;
 
   const initial = (user.fullName ?? "U").trim().split(/\s+/).slice(-1)[0]?.[0] ?? "U";
@@ -78,7 +79,10 @@ export default function MainLayout() {
               <Button type="text" aria-label="Thu gọn menu" icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
                 onClick={() => setCollapsed(!collapsed)} />
             )}
-            <h1 className="hr-title">{title || "Hệ thống quản lý nhân sự và nghỉ phép"}</h1>
+            <div className="hr-crumb">
+              {group && <span>{group}</span>}
+              <h1 className="hr-title">{title || "Hệ thống quản lý nhân sự và nghỉ phép"}</h1>
+            </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {!locked && (

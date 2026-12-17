@@ -60,9 +60,9 @@ export default function ApprovalConfig() {
       title: "", width: 120,
       render: (_, row) => (
         <Space>
-          <a onClick={() => { setError(""); setEditing(row); }}>Sửa</a>
+          <Button type="link" size="small" onClick={() => { setError(""); setEditing(row); }}>Sửa</Button>
           <Popconfirm title="Xóa quy tắc này?" okText="Xóa" cancelText="Hủy" onConfirm={() => remove(row)}>
-            <a style={{ color: "#ff4d4f" }}>Xóa</a>
+            <Button type="link" size="small" danger>Xóa</Button>
           </Popconfirm>
         </Space>
       ),

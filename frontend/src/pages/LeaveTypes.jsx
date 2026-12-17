@@ -46,9 +46,9 @@ function LeaveTypeCard({ types, reload }) {
       title: "", width: 120,
       render: (_, row) => (
         <Space>
-          <a onClick={() => { setError(""); setEditing(row); }}>Sửa</a>
+          <Button type="link" size="small" onClick={() => { setError(""); setEditing(row); }}>Sửa</Button>
           <Popconfirm title={`Xóa loại nghỉ "${row.name}"?`} okText="Xóa" cancelText="Hủy" onConfirm={() => remove(row)}>
-            <a style={{ color: "#ff4d4f" }}>Xóa</a>
+            <Button type="link" size="small" danger>Xóa</Button>
           </Popconfirm>
         </Space>
       ),
@@ -130,7 +130,7 @@ function BalanceCard({ types }) {
     { title: "Đã dùng", dataIndex: "used", align: "center", width: 100 },
     { title: "Tạm giữ", dataIndex: "held", align: "center", width: 100 },
     { title: "Còn lại", dataIndex: "remaining", align: "center", width: 100 },
-    { title: "", width: 150, render: (_, row) => <a onClick={() => { setError(""); setAdjusting(row); }}>Điều chỉnh số phép</a> },
+    { title: "", width: 150, render: (_, row) => <Button type="link" size="small" onClick={() => { setError(""); setAdjusting(row); }}>Điều chỉnh số phép</Button> },
   ];
 
   return (

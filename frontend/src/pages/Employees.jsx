@@ -98,8 +98,8 @@ export default function Employees() {
       title: "", width: 120,
       render: (_, row) => (
         <Space>
-          <a onClick={() => navigate(`/ho-so-ca-nhan?id=${row.id}`)}>Xem</a>
-          {isAdmin && <a onClick={() => openForm(row)}>Sửa</a>}
+          <Button type="link" size="small" onClick={() => navigate(`/ho-so-ca-nhan?id=${row.id}`)}>Xem</Button>
+          {isAdmin && <Button type="link" size="small" onClick={() => openForm(row)}>Sửa</Button>}
         </Space>
       ),
     },

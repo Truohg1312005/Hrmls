@@ -54,8 +54,8 @@ export default function Notifications() {
         renderItem={(n) => (
           <List.Item style={{ background: n.isRead ? undefined : "#e6f4ff", paddingInline: 12 }}
             actions={[
-              n.requestId && <a key="v" onClick={async () => { if (!n.isRead) await markRead(n); navigate(`/don/${n.requestId}`); }}>Xem đơn</a>,
-              !n.isRead && <a key="r" onClick={() => markRead(n)}>Đánh dấu đã đọc</a>,
+              n.requestId && <Button type="link" size="small" key="v" onClick={async () => { if (!n.isRead) await markRead(n); navigate(`/don/${n.requestId}`); }}>Xem đơn</Button>,
+              !n.isRead && <Button type="link" size="small" key="r" onClick={() => markRead(n)}>Đánh dấu đã đọc</Button>,
             ].filter(Boolean)}>
             <List.Item.Meta
               title={<Typography.Text strong={!n.isRead}>{n.content}</Typography.Text>}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Card, Input, Popconfirm, Select, Space, Table, message } from "antd";
+import { Button, Card, Input, Popconfirm, Select, Space, Table, message } from "antd";
 import { useNavigate } from "react-router-dom";
 import { api, errorMessage } from "../api.js";
 import { formatRange } from "../labels.js";
@@ -56,9 +56,9 @@ export default function Pending() {
       title: "", width: 190,
       render: (_, r) => (
         <Space>
-          <a onClick={() => navigate(`/don/${r.id}`)}>Xem</a>
-          <Popconfirm title="Duyệt đơn này?" okText="Duyệt" cancelText="Hủy" onConfirm={() => approve(r)}><a>Duyệt</a></Popconfirm>
-          <a style={{ color: "#ff4d4f" }} onClick={() => setRejecting(r)}>Từ chối</a>
+          <Button type="link" size="small" onClick={() => navigate(`/don/${r.id}`)}>Xem</Button>
+          <Popconfirm title="Duyệt đơn này?" okText="Duyệt" cancelText="Hủy" onConfirm={() => approve(r)}><Button type="link" size="small">Duyệt</Button></Popconfirm>
+          <Button type="link" size="small" danger onClick={() => setRejecting(r)}>Từ chối</Button>
         </Space>
       ),
     },

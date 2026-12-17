@@ -50,10 +50,10 @@ export default function MyRequests() {
       title: "", width: 150,
       render: (_, r) => (
         <Space>
-          <a onClick={() => navigate(`/don/${r.id}`)}>Xem</a>
+          <Button type="link" size="small" onClick={() => navigate(`/don/${r.id}`)}>Xem</Button>
           {(r.status === "PENDING_L1" || r.status === "PENDING_L2") && (
             <Popconfirm title="Hủy đơn này?" okText="Hủy đơn" cancelText="Không" onConfirm={() => cancel(r)}>
-              <a style={{ color: "#ff4d4f" }}>Hủy đơn</a>
+              <Button type="link" size="small" danger>Hủy đơn</Button>
             </Popconfirm>
           )}
         </Space>

@@ -45,3 +45,31 @@ body { margin: 0; background: var(--hr-bg); font-family: 'Be Vietnam Pro', 'Sego
 .ant-tag { border-radius: 999px; padding-inline: 10px; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #9cc4ec; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Tiêu đề trên cùng: Nhóm / Trang */
+.hr-crumb { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.hr-crumb span { color: var(--hr-muted); }
+.hr-crumb span::after { content: "/"; margin-left: 10px; color: #b8c0cc; }
+
+/* Các trang bên trong: thẻ, bảng, bộ lọc, hộp thoại */
+.hr-content > .ant-card > .ant-card-head { min-height: 60px; }
+.hr-content > .ant-card > .ant-card-head .ant-card-head-title { font-weight: 700; }
+.hr-content > .ant-card > .ant-card-body { padding: 20px 24px; }
+.ant-table-wrapper .ant-table-content { overflow-x: auto; }
+.ant-table-wrapper .ant-table-content > table { min-width: 640px; }
+.ant-table-wrapper .ant-table-tbody > tr > td { padding-block: 12px; }
+.ant-table-wrapper .ant-btn-link { padding: 0 6px; height: auto; }
+.ant-descriptions-bordered .ant-descriptions-item-label { background: #f7f9fc; color: #33415c; }
+.ant-modal .ant-modal-content { border-radius: 14px; }
+.ant-modal .ant-modal-header { margin-bottom: 16px; }
+.ant-pagination { margin-bottom: 0 !important; }
+.ant-space-wrap { row-gap: 10px !important; }
+.ant-alert { border-radius: 10px; }
+
+@media (max-width: 576px) {
+  .hr-content { padding: 14px; }
+  .hr-content > .ant-card > .ant-card-body { padding: 14px; }
+  .hr-header { padding: 0 12px; }
+  .hr-user > div { display: none; }
+  .hr-crumb span { display: none; }
+}

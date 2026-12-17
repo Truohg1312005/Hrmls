@@ -67,9 +67,9 @@ function HolidayCard() {
       title: "", width: 120,
       render: (_, row) => (
         <Space>
-          <a onClick={() => open(row)}>Sửa</a>
+          <Button type="link" size="small" onClick={() => open(row)}>Sửa</Button>
           <Popconfirm title="Xóa ngày nghỉ này?" okText="Xóa" cancelText="Hủy" onConfirm={() => remove(row)}>
-            <a style={{ color: "#ff4d4f" }}>Xóa</a>
+            <Button type="link" size="small" danger>Xóa</Button>
           </Popconfirm>
         </Space>
       ),

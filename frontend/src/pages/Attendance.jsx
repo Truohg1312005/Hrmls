@@ -75,7 +75,7 @@ export default function Attendance() {
     { title: "Giờ ra", dataIndex: "checkOut", width: 90, render: (v) => v?.slice(0, 5) ?? "—" },
     { title: "Số giờ", dataIndex: "hours", width: 90, align: "center" },
     { title: "Ghi chú", dataIndex: "note", render: (v) => v ?? "—" },
-    { title: "", width: 70, render: (_, row) => <a onClick={() => open(row)}>Sửa</a> },
+    { title: "", width: 70, render: (_, row) => <Button type="link" size="small" onClick={() => open(row)}>Sửa</Button> },
   ];
 
   return (

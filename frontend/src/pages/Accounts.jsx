@@ -82,18 +82,18 @@ export default function Accounts() {
       title: "", width: 260,
       render: (_, row) => (
         <Space>
-          <a onClick={() => { setError(""); setEditing(row); }}>Sửa</a>
+          <Button type="link" size="small" onClick={() => { setError(""); setEditing(row); }}>Sửa</Button>
           {row.status === "ACTIVE" ? (
             <Popconfirm title="Khóa tài khoản này?" okText="Khóa" cancelText="Hủy" onConfirm={() => act(row, "lock")}>
-              <a>Khóa</a>
+              <Button type="link" size="small">Khóa</Button>
             </Popconfirm>
           ) : (
             <Popconfirm title="Mở khóa tài khoản này?" okText="Mở khóa" cancelText="Hủy" onConfirm={() => act(row, "unlock")}>
-              <a>Mở khóa</a>
+              <Button type="link" size="small">Mở khóa</Button>
             </Popconfirm>
           )}
           <Popconfirm title="Cấp mật khẩu tạm mới cho tài khoản này?" okText="Cấp" cancelText="Hủy" onConfirm={() => act(row, "reset-password")}>
-            <a>Cấp MK tạm</a>
+            <Button type="link" size="small">Cấp MK tạm</Button>
           </Popconfirm>
         </Space>
       ),
@@ -136,7 +136,7 @@ export default function Accounts() {
           {!editing?.id && (
             <>
               <Form.Item label="Mật khẩu tạm" name="tempPassword" extra="Để trống thì hệ thống tự sinh mật khẩu tạm.">
-                <Input.Password addonAfter={<a onClick={genTemp}>Cấp mật khẩu tạm</a>} />
+                <Input.Password addonAfter={<Button type="link" size="small" onClick={genTemp}>Cấp mật khẩu tạm</Button>} />
               </Form.Item>
               <Alert type="warning" showIcon message="Người dùng phải đổi mật khẩu tạm ở lần đăng nhập đầu." />
             </>
