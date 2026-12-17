@@ -55,7 +55,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .hr-content > .ant-card > .ant-card-head .ant-card-head-title { font-weight: 700; }
 .hr-content > .ant-card > .ant-card-body { padding: 20px 24px; }
 .ant-table-wrapper .ant-table-content { overflow-x: auto; }
-.ant-table-wrapper .ant-table-content > table { min-width: 640px; }
+/* Chỉ bảng từ 5 cột trở lên mới cần cuộn ngang; bảng nhỏ giữ nguyên chiều rộng */
+.ant-table-wrapper .ant-table-content > table:has(thead th:nth-child(5)) { min-width: 720px; }
 .ant-table-wrapper .ant-table-tbody > tr > td { padding-block: 12px; }
 .ant-table-wrapper .ant-btn-link { padding: 0 6px; height: auto; }
 .ant-descriptions-bordered .ant-descriptions-item-label { background: #f7f9fc; color: #33415c; }

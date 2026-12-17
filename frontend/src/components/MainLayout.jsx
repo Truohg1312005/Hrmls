@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Avatar, Badge, Button, Dropdown, Layout, Menu, Tooltip } from "antd";
+import { Avatar, Badge, Button, Dropdown, Layout, Menu } from "antd";
 import { BellOutlined, LockOutlined, LogoutOutlined, MenuFoldOutlined, MenuUnfoldOutlined, UserOutlined } from "@ant-design/icons";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
@@ -104,9 +104,6 @@ export default function MainLayout() {
                 </div>
               </div>
             </Dropdown>
-            <Tooltip title="Đăng xuất">
-              <Button type="text" shape="circle" aria-label="Đăng xuất" icon={<LogoutOutlined style={{ fontSize: 18 }} />} onClick={doLogout} />
-            </Tooltip>
           </div>
         </Header>
         <Content className="hr-content">
