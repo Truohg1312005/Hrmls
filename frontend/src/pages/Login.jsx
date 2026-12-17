@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Button, Card, Form, Input, Typography } from "antd";
+import { Alert, Button, Form, Input, Typography } from "antd";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
 import { errorMessage } from "../api.js";
@@ -27,46 +27,51 @@ export default function Login() {
   };
 
   return (
-<div style={{
-  minHeight: '100vh', display: 'flex',
-  alignItems: 'center', justifyContent: 'center',
-  background: 'linear-gradient(135deg, #0067b8 0%, #00a3e0 100%)',
-}}>
-      <Card style={{ width: 400 }}>
-<div style={{ textAlign: 'center' }}>
-  <img src="/logo.png" alt="logo" style={{ width: 72, marginBottom: 12 }} />
-  <Typography.Title level={3} style={{ marginBottom: 4 }}>
-    Hệ thống quản lý nhân sự và nghỉ phép
-  </Typography.Title>
-  <Typography.Paragraph type="secondary">
-    VNPT Kiến An, Hải Phòng
-  </Typography.Paragraph>
-</div>
+    <div className="hr-login">
+      <div className="hr-login-brand">
+        <div className="hr-brand" style={{ padding: 0 }}>
+          <span className="hr-logo"><img src="/logo.png" alt="" /></span>
+          <div><b>VNPT Kiến An</b><small>Hải Phòng</small></div>
+        </div>
+        <div>
+          <h1>Quản lý nhân sự và nghỉ phép</h1>
+          <p>Gửi đơn nghỉ, phê duyệt theo từng cấp và theo dõi chấm công trên một hệ thống thống nhất.</p>
+          <ul>
+            <li>Gửi đơn và theo dõi trạng thái xử lý</li>
+            <li>Phê duyệt nhiều cấp, có thông báo</li>
+            <li>Chấm công và báo cáo theo tháng</li>
+          </ul>
+        </div>
+        <small style={{ color: "rgba(255,255,255,0.5)" }}>Đồ án thực tập tốt nghiệp</small>
+      </div>
+      <div className="hr-login-form">
+        <div className="hr-login-card">
+          <Typography.Title level={3} style={{ marginBottom: 4 }}>Đăng nhập</Typography.Title>
+          <Typography.Paragraph type="secondary">Dùng tài khoản do quản trị viên cấp.</Typography.Paragraph>
 
-        {params.get("expired") && !error && (
-          <Alert type="warning" showIcon style={{ marginBottom: 16 }}
-            message="Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại" />
-        )}
-        {error && <Alert type="error" showIcon style={{ marginBottom: 16 }} message={error} />}
+          {params.get("expired") && !error && (
+            <Alert type="warning" showIcon style={{ marginBottom: 16 }}
+              message="Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại" />
+          )}
+          {error && <Alert type="error" showIcon style={{ marginBottom: 16 }} message={error} />}
 
-        <Form layout="vertical" onFinish={onFinish} autoComplete="off">
-          <Form.Item label="Tên đăng nhập" name="username"
-            rules={[{ required: true, message: "Vui lòng nhập tên đăng nhập" }]}>
-            <Input maxLength={50} placeholder="Nhập tên đăng nhập" />
-          </Form.Item>
-          <Form.Item label="Mật khẩu" name="password"
-            rules={[{ required: true, message: "Vui lòng nhập mật khẩu" }]}>
-            <Input.Password placeholder="Nhập mật khẩu" />
-          </Form.Item>
-          <Button type="primary" htmlType="submit" block loading={loading}>
-            Đăng nhập
-          </Button>
-        </Form>
+          <Form layout="vertical" onFinish={onFinish} autoComplete="off" size="large">
+            <Form.Item label="Tên đăng nhập" name="username"
+              rules={[{ required: true, message: "Vui lòng nhập tên đăng nhập" }]}>
+              <Input maxLength={50} placeholder="Nhập tên đăng nhập" />
+            </Form.Item>
+            <Form.Item label="Mật khẩu" name="password"
+              rules={[{ required: true, message: "Vui lòng nhập mật khẩu" }]}>
+              <Input.Password placeholder="Nhập mật khẩu" />
+            </Form.Item>
+            <Button type="primary" htmlType="submit" block loading={loading}>Đăng nhập</Button>
+          </Form>
 
-        <Typography.Paragraph type="secondary" style={{ marginTop: 16, marginBottom: 0, textAlign: "center" }}>
-          Quên mật khẩu? Vui lòng liên hệ quản trị để được cấp lại mật khẩu.
-        </Typography.Paragraph>
-      </Card>
+          <Typography.Paragraph type="secondary" style={{ marginTop: 16, marginBottom: 0 }}>
+            Quên mật khẩu? Vui lòng liên hệ quản trị để được cấp lại mật khẩu.
+          </Typography.Paragraph>
+        </div>
+      </div>
     </div>
   );
 }

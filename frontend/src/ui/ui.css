@@ -1,21 +1,47 @@
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap');
 
-:root { --hr-bg: #f4f6fa; --hr-line: #e6eaf1; }
+:root { --hr-navy: #0b1f3a; --hr-blue: #0067b8; --hr-bg: #f3f5f9; --hr-line: #e5e9f0; --hr-muted: #5b667a; }
 
-body {
-  background: var(--hr-bg);
-  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-.ant-layout-sider { border-right: 1px solid var(--hr-line); }
-.ant-layout-header { box-shadow: 0 1px 0 var(--hr-line); }
-.ant-card { border-radius: 12px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
-.ant-card .ant-card-head { font-weight: 600; border-bottom-color: var(--hr-line); }
+body { margin: 0; background: var(--hr-bg); font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* Khung chính */
+.hr-sider { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.hr-brand { display: flex; align-items: center; gap: 12px; padding: 20px 20px 12px; color: #fff; }
+.hr-logo { width: 38px; height: 38px; border-radius: 10px; background: #fff; display: grid; place-items: center; flex: none; }
+.hr-logo img { width: 24px; height: 24px; }
+.hr-brand b { display: block; font-size: 15px; line-height: 1.25; }
+.hr-brand small { color: rgba(255, 255, 255, 0.55); font-size: 12px; }
+.hr-sider .ant-menu-item-group-title { padding: 16px 24px 6px; font-size: 12px; }
+.hr-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--hr-line); }
+.hr-title { font-size: 17px; font-weight: 700; color: var(--hr-navy); margin: 0; }
+.hr-user { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+.hr-user:hover { background: #f3f5f9; }
+.hr-user small { display: block; color: var(--hr-muted); line-height: 1.2; }
+.hr-content { padding: 24px; max-width: 1320px; width: 100%; margin: 0 auto; }
+
+/* Trang chủ */
+.hr-hero { background: var(--hr-navy); color: #fff; border-radius: 14px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; border-left: 6px solid #2b8be0; }
+.hr-hero h2 { margin: 0; color: #fff; font-size: 22px; }
+.hr-hero p { margin: 4px 0 0; color: rgba(255, 255, 255, 0.72); }
+.hr-hero .date { font-size: 15px; color: rgba(255, 255, 255, 0.85); }
+.hr-stat .ant-card-body { display: flex; align-items: center; gap: 14px; }
+.hr-stat-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: #e7f1fb; color: var(--hr-blue); flex: none; }
+.hr-clock { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--hr-navy); line-height: 1.1; }
+
+/* Đăng nhập */
+.hr-login { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.hr-login-brand { background: var(--hr-navy); color: #fff; padding: 48px 56px; display: flex; flex-direction: column; justify-content: space-between; }
+.hr-login-brand h1 { color: #fff; font-size: 34px; line-height: 1.2; margin: 0 0 12px; }
+.hr-login-brand p { color: rgba(255, 255, 255, 0.75); font-size: 16px; max-width: 460px; }
+.hr-login-brand ul { padding-left: 18px; color: rgba(255, 255, 255, 0.85); line-height: 2; }
+.hr-login-form { display: grid; place-items: center; padding: 32px 20px; background: #fff; }
+.hr-login-card { width: min(380px, 100%); }
+@media (max-width: 860px) { .hr-login { grid-template-columns: 1fr; } .hr-login-brand { display: none; } }
+
+.ant-card { box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
+.ant-card .ant-card-head { border-bottom-color: var(--hr-line); }
 .ant-table-wrapper .ant-table-thead > tr > th { font-weight: 600; }
 .ant-btn-primary { box-shadow: none; }
 .ant-tag { border-radius: 999px; padding-inline: 10px; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #9cc4ec; outline-offset: 2px; }
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
